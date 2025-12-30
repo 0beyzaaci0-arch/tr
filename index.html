@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <title>Anlatım Biçimleri Eşleştirme Oyunu</title>
+  <style>
+    body {
+      font-family: "Comic Sans MS", Arial, sans-serif;
+      background: linear-gradient(135deg, #fef6e4, #e3f6f5);
+      text-align: center;
+      padding: 20px;
+    }
+    h1 {
+      color: #172c66;
+    }
+    p {
+      color: #555;
+      font-size: 18px;
+    }
+    .game {
+      display: flex;
+      justify-content: center;
+      gap: 50px;
+      margin-top: 30px;
+    }
+    .column {
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+    .card {
+      padding: 12px 20px;
+      background: #ffd803;
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 18px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+      transition: transform 0.2s, background 0.2s;
+    }
+    .card:hover {
+      transform: scale(1.05);
+      background: #ffb703;
+    }
+    .selected {
+      background: #90dbf4 !important;
+    }
+    .matched {
+      background: #8ac926 !important;
+      color: white;
+      cursor: default;
+    }
+    .result {
+      margin-top: 30px;
+      font-size: 20px;
+      color: #006d77;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>📚 Anlatım Biçimleri Eşleştirme Oyunu</h1>
+  <p>İsimleri doğru anlatım biçimleriyle eşleştir. Bakalım ne kadar dikkatlisin? 🌟</p>
+
+  <div class="game">
+    <div class="column" id="names">
+      <div class="card" data-match="betimleyici">Ayşe</div>
+      <div class="card" data-match="oykuleyici">Sıla</div>
+      <div class="card" data-match="aciklayici">Ahmet</div>
+      <div class="card" data-match="tartismaci">Selim</div>
+    </div>
+
+    <div class="column" id="types">
+      <div class="card" data-type="tartismaci">Tartışmacı Anlatım</div>
+      <div class="card" data-type="betimleyici">Betimleyici Anlatım</div>
+      <div class="card" data-type="aciklayici">Açıklayıcı Anlatım</div>
+      <div class="card" data-type="oykuleyici">Öyküleyici Anlatım</div>
+    </div>
+  </div>
+
+  <div class="result" id="result"></div>
+
+  <script>
+    let selectedName = null;
+    let matches = 0;
+
+    const nameCards = document.querySelectorAll('#names .card');
+    const typeCards = document.querySelectorAll('#types .card');
+    const result = document.getElementById('result');
+
+    nameCards.forEach(card => {
+      card.addEventListener('click', () => {
+        if (card.classList.contains('matched')) return;
+        nameCards.forEach(c => c.classList.remove('selected'));
+        selectedName = card;
+        card.classList.add('selected');
+      });
+    });
+
+    typeCards.forEach(card => {
+      card.addEventListener('click', () => {
+        if (!selectedName || card.classList.contains('matched')) return;
+
+        if (selectedName.dataset.match === card.dataset.type) {
+          selectedName.classList.add('matched');
+          card.classList.add('matched');
+          selectedName.classList.remove('selected');
+          selectedName = null;
+          matches++;
+          if (matches === 4) {
+            result.textContent = '🎉 Tebrikler! Tüm eşleştirmeleri doğru yaptın!';
+          }
+        } else {
+          result.textContent = '❌ Tekrar dene! Dikkatli düşün.';
+          setTimeout(() => result.textContent = '', 1500);
+        }
+      });
+    });
+  </script>
+
+</body>
+</html>
